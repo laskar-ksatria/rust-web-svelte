@@ -7,10 +7,10 @@
 		kind: 'cmd' | 'dim' | 'ok' | 'out';
 	}
 	const lines = $derived<Line[]>([
-		{ kind: 'cmd', text: 'cargo new halo_rust' },
-		{ kind: 'dim', text: '    Creating binary (application) `halo_rust` package' },
-		{ kind: 'cmd', text: 'cd halo_rust && cargo run' },
-		{ kind: 'ok', text: '   Compiling halo_rust v0.1.0' },
+		{ kind: 'cmd', text: 'cargo new hello_rust' },
+		{ kind: 'dim', text: '    Creating binary (application) `hello_rust` package' },
+		{ kind: 'cmd', text: 'cd hello_rust && cargo run' },
+		{ kind: 'ok', text: '   Compiling hello_rust v0.1.0' },
 		{ kind: 'dim', text: '    Finished `dev` profile [unoptimized + debuginfo] in 0.42s' },
 		{ kind: 'out', text: output },
 	]);
@@ -61,13 +61,13 @@
 <div
 	class="border-border/80 bg-code/90 w-full max-w-[30rem] overflow-hidden rounded-xl border shadow-2xl shadow-black/40 backdrop-blur"
 	role="img"
-	aria-label={`${label}: cargo new halo_rust, cargo run → ${output}`}
+	aria-label={`${label}: cargo new hello_rust, cargo run → ${output}`}
 >
 	<div class="flex items-center gap-1.5 border-b border-white/10 px-3.5 py-2.5" aria-hidden="true">
 		<i class="size-2.5 rounded-full bg-[#ff5f57]"></i>
 		<i class="size-2.5 rounded-full bg-[#febc2e]"></i>
 		<i class="size-2.5 rounded-full bg-[#28c840]"></i>
-		<span class="ml-2 font-mono text-[0.72rem] text-[#8d98a6]">~/halo_rust</span>
+		<span class="ml-2 font-mono text-[0.72rem] text-[#8d98a6]">~/hello_rust</span>
 	</div>
 	<pre class="m-0 overflow-hidden px-4 py-3.5 font-mono text-[0.78rem] leading-[1.7]" aria-hidden="true">{#each lines as line, i (i)}<span
 				class="block whitespace-pre {tone[line.kind]} {i > current ? 'invisible' : ''}"
