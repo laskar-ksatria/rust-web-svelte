@@ -1,0 +1,10 @@
+# Not needed to build the site on Vercel
+.claude
+.vscode
+dist
+.ssr
+node_modules
+# Build settings come from the Vercel project's environment variables
+.env
+.env.*
+!.env.example

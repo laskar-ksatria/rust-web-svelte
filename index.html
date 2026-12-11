@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1115" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <title>Belajar Rust</title>
+    <style>
+      /* Prerendered HTML is for crawlers and readers without JavaScript; with JS the app renders it. */
+      html.js [data-prerendered] { visibility: hidden; }
+    </style>
+    <script>
+      // Apply the saved theme before first paint (same storage key as mode-watcher). Dark by default.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        // If the app has not started after a few seconds (blocked or failed script), show the prerendered page.
+        setTimeout(function () { if (root.dataset.app !== 'ready') root.classList.remove('js'); }, 4000);
+        try {
+          var m = localStorage.getItem('mode-watcher-mode');
+          var dark = !m || m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var p = location.pathname.split('/')[1];
+          if (p === 'id' || p === 'en') root.lang = p;
+        } catch (e) {}
+      })();
+    </script>
+    <!--app-head-->
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
