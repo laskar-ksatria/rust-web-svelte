@@ -22,7 +22,7 @@ const id = {
 		beginner: { name: 'Pemula', desc: 'Dari sejarah Rust sampai REST API dengan Axum dan SQLite' },
 		exercises: { name: 'Bank soal pemula', desc: 'Pilihan ganda, tebak output, perbaiki error, dan tulis kode' },
 		advanced: { name: 'Tingkat lanjut', desc: 'Lifetime, concurrency, macro, testing, dan arsitektur produksi' },
-		'ai-agent': { name: 'Spesialisasi: AI Agent', desc: 'Agent chat lokal dengan Ollama: streaming, tools, RAG, workflow' },
+		'ai-agent': { name: 'Spesialisasi: AI Agent', desc: 'Agent chat dengan Gemini, OpenAI, atau Ollama: streaming, tools, RAG, workflow' },
 	} satisfies Record<PageSlug, { name: string; desc: string }>,
 	units: {
 		chapters: (n: number) => `${n} bab`,
@@ -85,7 +85,7 @@ const id = {
 		home: {
 			title: 'Belajar Rust: dari Nol sampai Siap Produksi',
 			description:
-				'Belajar Rust gratis dalam bahasa Indonesia: 51 bab bertahap dari dasar sampai REST API, Rust tingkat lanjut, dan AI agent dengan Ollama, plus 72 soal latihan.',
+				'Belajar Rust gratis dalam bahasa Indonesia: 51 bab bertahap dari dasar sampai REST API, Rust tingkat lanjut, dan AI agent, plus 72 soal latihan.',
 		},
 		beginner: {
 			title: 'Belajar Rust untuk Pemula: dari Dasar sampai REST API',
@@ -98,9 +98,9 @@ const id = {
 				'Rust tingkat lanjut: lifetime, trait lanjutan, smart pointer, thread dan async, thiserror dan anyhow, macro, testing, performa, unsafe, hingga API produksi.',
 		},
 		'ai-agent': {
-			title: 'AI Agent dengan Rust dan Ollama: Tools, RAG, Streaming',
+			title: 'AI Agent dengan Rust: Gemini, OpenAI, atau Ollama',
 			description:
-				'Bangun AI agent dengan Rust dan Ollama: klien Ollama, streaming, memori, tool calling, RAG, workflow, structured output, dan REST API dengan SSE.',
+				'Bangun AI agent dengan Rust memakai Gemini gratis, OpenAI, atau Ollama: cara dapat API key, streaming, tool calling, RAG, workflow, dan REST API dengan SSE.',
 		},
 		exercises: {
 			title: 'Bank Soal Rust Pemula: 72 Latihan dan Kunci Jawaban',
@@ -132,7 +132,7 @@ const en: Dict = {
 		beginner: { name: 'Beginner', desc: "From Rust's history to a REST API with Axum and SQLite" },
 		exercises: { name: 'Beginner question bank', desc: 'Multiple choice, guess the output, fix the error, write code' },
 		advanced: { name: 'Advanced', desc: 'Lifetimes, concurrency, macros, testing, and production architecture' },
-		'ai-agent': { name: 'Specialization: AI Agent', desc: 'A local chat agent with Ollama: streaming, tools, RAG, workflows' },
+		'ai-agent': { name: 'Specialization: AI Agent', desc: 'A chat agent with Gemini, OpenAI, or Ollama: streaming, tools, RAG, workflows' },
 	},
 	units: {
 		chapters: (n) => `${n} chapters`,
@@ -195,7 +195,7 @@ const en: Dict = {
 		home: {
 			title: 'Learn Rust: From Zero to Production',
 			description:
-				'Learn Rust for free: 51 step-by-step chapters from the basics to a REST API, advanced Rust, and AI agents with Ollama, plus 72 practice questions.',
+				'Learn Rust for free: 51 step-by-step chapters from the basics to a REST API, advanced Rust, and AI agents, plus 72 practice questions.',
 		},
 		beginner: {
 			title: 'Rust for Beginners: From the Basics to a REST API',
@@ -208,9 +208,9 @@ const en: Dict = {
 				'Advanced Rust: lifetimes, advanced traits, smart pointers, threads and async, thiserror and anyhow, macros, testing, performance, unsafe, and production APIs.',
 		},
 		'ai-agent': {
-			title: 'Build AI Agents in Rust with Ollama: Tools, RAG',
+			title: 'Build AI Agents in Rust: Gemini, OpenAI, or Ollama',
 			description:
-				'Build an AI agent with Rust and Ollama: an Ollama client, streaming, memory, tool calling, RAG, workflows, structured output, and a REST API with SSE.',
+				'Build an AI agent in Rust with free Gemini, OpenAI, or Ollama: getting an API key, streaming, tool calling, RAG, workflows, and a REST API with SSE.',
 		},
 		exercises: {
 			title: 'Rust Practice Questions: 72 Exercises with Answers',

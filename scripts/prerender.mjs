@@ -172,14 +172,14 @@ write(
 	'llms.txt',
 	`# Belajar Rust (Learn Rust)
 
-> Free, bilingual (Indonesian and English) course for learning the Rust programming language: 51 step-by-step chapters from the basics to a REST API with Axum and SQLx, advanced Rust, and building AI agents with Ollama, plus 72 practice questions with answer keys.
+> Free, bilingual (Indonesian and English) course for learning the Rust programming language: 51 step-by-step chapters from the basics to a REST API with Axum and SQLx, advanced Rust, and building AI agents with Gemini, OpenAI, or Ollama, plus 72 practice questions with answer keys.
 
 Key facts:
 
-- Levels: Beginner (23 chapters), Advanced (15 chapters), Specialization: AI Agent with Ollama (13 chapters), and a beginner question bank (72 questions: 25 multiple choice, 14 guess the output, 14 fix the error, 19 write code).
+- Levels: Beginner (23 chapters), Advanced (15 chapters), Specialization: AI Agent with Gemini, OpenAI, or Ollama (13 chapters), and a beginner question bank (72 questions: 25 multiple choice, 14 guess the output, 14 fix the error, 19 write code).
 - Languages: Indonesian at ${SITE}/id and English at ${SITE}/en, with the same content in both.
 - Free to read, no account. Progress is kept only in the reader's browser.
-- Every concept is explained with an everyday analogy. The code was compiled and run with Rust 1.97 (2024 edition), Axum 0.8, SQLx 0.9, Tokio 1.54 and reqwest 0.13.
+- Every concept is explained with an everyday analogy. The code was compiled and run with Rust 1.97 or newer (2024 edition), Axum 0.8, SQLx 0.9, Tokio 1.54 and reqwest 0.13.
 - Each page below is also available as Markdown at the same address plus ".md".
 
 ## English

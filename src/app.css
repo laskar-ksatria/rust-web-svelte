@@ -267,6 +267,7 @@
 
 /* ---------- Lesson content (HTML from the course files) ---------- */
 .lesson > p,
+.lesson .providers p,
 .lesson li {
 	max-width: 68ch;
 }
@@ -391,6 +392,10 @@
 .lesson .analogi p,
 .lesson .note p,
 .lesson .note ul { margin: 0 0 0.7rem; }
+
+/* Provider choices; lesson.ts turns the sections into tabs. */
+.lesson .providers { margin: 1rem 0 1.4rem; }
+.lesson .providers h4 { margin-top: 0.4rem; }
 
 /* Tables */
 .lesson .tbl {

@@ -1,5 +1,5 @@
 // Behaviour for lesson HTML rendered with {@html}: syntax highlighting, copy buttons,
-// external links, and the scroll reveal used by chapters and topics.
+// external links, provider tabs, and the scroll reveal used by chapters and topics.
 import hljs from 'highlight.js/lib/core';
 import bash from 'highlight.js/lib/languages/bash';
 import dockerfile from 'highlight.js/lib/languages/dockerfile';
@@ -8,6 +8,7 @@ import javascript from 'highlight.js/lib/languages/javascript';
 import plaintext from 'highlight.js/lib/languages/plaintext';
 import rust from 'highlight.js/lib/languages/rust';
 import { buttonVariants } from '$lib/components/ui/button/index.js';
+import { toggleVariants } from '$lib/components/ui/toggle/index.js';
 import { cn } from '$lib/utils.js';
 
 hljs.registerLanguage('rust', rust);
@@ -19,6 +20,10 @@ hljs.registerLanguage('plaintext', plaintext);
 hljs.configure({ ignoreUnescapedHTML: true });
 
 const COPY_CLASS = cn(buttonVariants({ variant: 'outline', size: 'xs' }), 'copy-btn font-mono shadow-none');
+const TAB_CLASS = cn(
+	toggleVariants({ variant: 'outline' }),
+	'aria-selected:border-primary aria-selected:bg-accent aria-selected:text-accent-foreground',
+);
 
 async function copyText(text: string) {
 	try {
@@ -82,6 +87,87 @@ function enhanceChoices(node: HTMLElement) {
 	}
 }
 
+// Chosen LLM provider in the AI Agent course, remembered and shared by every provider tab group.
+const PROVIDER_KEY = 'belajar-rust:provider';
+const providerGroups = new Set<(id: string) => void>();
+
+function savedProvider() {
+	try {
+		return localStorage.getItem(PROVIDER_KEY);
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Provider sections (div.providers > section[data-provider]) become tabs. Without JavaScript,
+ * and in the Markdown copies, the sections simply follow each other.
+ */
+function enhanceProviders(node: HTMLElement) {
+	const cleanups: (() => void)[] = [];
+	for (const group of node.querySelectorAll<HTMLElement>('.providers')) {
+		const panels = [...group.querySelectorAll<HTMLElement>(':scope > section[data-provider]')];
+		if (!panels.length) continue;
+		const prefix = `${group.closest('section[id]')?.id ?? 'provider'}-tab`;
+
+		const list = document.createElement('div');
+		list.setAttribute('role', 'tablist');
+		list.setAttribute('aria-label', group.dataset.label ?? '');
+		list.className = 'mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4';
+
+		const show = (id: string) => {
+			const index = Math.max(0, panels.findIndex((p) => p.dataset.provider === id));
+			panels.forEach((p, i) => (p.hidden = i !== index));
+			tabs.forEach((t, i) => {
+				t.setAttribute('aria-selected', String(i === index));
+				t.tabIndex = i === index ? 0 : -1;
+			});
+		};
+		const choose = (index: number) => {
+			const id = panels[index].dataset.provider!;
+			try {
+				localStorage.setItem(PROVIDER_KEY, id);
+			} catch {
+				// Storage can be unavailable; the choice then lasts for this visit only.
+			}
+			// Groups above this one may change height: keep the clicked tabs where they are.
+			const top = list.getBoundingClientRect().top;
+			providerGroups.forEach((apply) => apply(id));
+			window.scrollBy({ top: list.getBoundingClientRect().top - top, behavior: 'instant' });
+		};
+
+		const tabs = panels.map((panel, i) => {
+			const tab = document.createElement('button');
+			tab.type = 'button';
+			tab.id = `${prefix}-${panel.dataset.provider}`;
+			tab.className = TAB_CLASS;
+			tab.textContent = panel.dataset.name ?? '';
+			tab.setAttribute('role', 'tab');
+			panel.id = `${tab.id}-panel`;
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', tab.id);
+			tab.setAttribute('aria-controls', panel.id);
+			tab.addEventListener('click', () => choose(i));
+			tab.addEventListener('keydown', (e) => {
+				const last = panels.length - 1;
+				const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+				if (to === undefined) return;
+				e.preventDefault();
+				choose(to);
+				tabs[to].focus();
+			});
+			return tab;
+		});
+
+		list.append(...tabs);
+		group.prepend(list);
+		show(savedProvider() ?? '');
+		providerGroups.add(show);
+		cleanups.push(() => providerGroups.delete(show));
+	}
+	return () => cleanups.forEach((fn) => fn());
+}
+
 export interface LessonLabels {
 	copy: string;
 	copied: string;
@@ -108,6 +194,7 @@ export function lesson(node: HTMLElement, labels: LessonLabels) {
 		head.appendChild(btn);
 	}
 	enhanceChoices(node);
+	const dropProviders = enhanceProviders(node);
 	for (const a of node.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
 		a.target = '_blank';
 		a.rel = 'noopener noreferrer';
@@ -125,7 +212,12 @@ export function lesson(node: HTMLElement, labels: LessonLabels) {
 		{ rootMargin: '1000px 0px' },
 	);
 	node.querySelectorAll('pre').forEach((pre) => io.observe(pre));
-	return { destroy: () => io.disconnect() };
+	return {
+		destroy: () => {
+			io.disconnect();
+			dropProviders();
+		},
+	};
 }
 
 /** Fade a block in the first time it scrolls into view. */
