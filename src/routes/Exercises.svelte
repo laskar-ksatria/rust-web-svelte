@@ -67,7 +67,7 @@
 	{/snippet}
 
 	<main class="px-4 pb-28 lg:px-6 lg:pb-20">
-		<div class="mx-auto max-w-[920px]">
+		<div class="mx-auto max-w-[780px]">
 			<header class="pt-10 pb-6 lg:pt-14">
 				<div class="text-oxide font-mono text-[0.8rem]">{data.eyebrow}</div>
 				<h1 class="font-display mt-1 mb-3 text-[clamp(2rem,5vw,3.1rem)] font-extrabold tracking-[-0.01em]">
