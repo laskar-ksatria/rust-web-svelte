@@ -30,12 +30,12 @@ function write(bucket: Bucket, value: Record<string, true>) {
 }
 
 class Progress {
-	data = $state<Record<Bucket, Record<string, true>>>({
-		beginner: read('beginner'),
-		advanced: read('advanced'),
-		'ai-agent': read('ai-agent'),
-		exercises: read('exercises'),
-	});
+	// Starts empty, like the prerendered HTML, so hydration matches; load() then reads storage.
+	data = $state<Record<Bucket, Record<string, true>>>({ beginner: {}, advanced: {}, 'ai-agent': {}, exercises: {} });
+
+	load() {
+		for (const bucket of Object.keys(KEYS) as Bucket[]) this.data[bucket] = read(bucket);
+	}
 
 	constructor() {
 		// Keep several open tabs in sync (browser only; pages are also prerendered on the server).

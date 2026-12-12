@@ -11,16 +11,14 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <title>Belajar Rust</title>
     <style>
-      /* Prerendered HTML is for crawlers and readers without JavaScript; with JS the app renders it. */
-      html.js [data-prerendered] { visibility: hidden; }
+      /* "/" ships the Indonesian page; a visitor who prefers another language sees it only after the switch. */
+      html.swap #app { visibility: hidden; }
     </style>
     <script>
-      // Apply the saved theme before first paint (same storage key as mode-watcher). Dark by default.
+      // Runs before first paint: theme (same storage key as mode-watcher, dark by default), the
+      // saved side-panel size (so the prerendered layout does not jump), and the "/" language switch.
       (function () {
         var root = document.documentElement;
-        root.classList.add('js');
-        // If the app has not started after a few seconds (blocked or failed script), show the prerendered page.
-        setTimeout(function () { if (root.dataset.app !== 'ready') root.classList.remove('js'); }, 4000);
         try {
           var m = localStorage.getItem('mode-watcher-mode');
           var dark = !m || m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -28,6 +26,22 @@
           root.style.colorScheme = dark ? 'dark' : 'light';
           var p = location.pathname.split('/')[1];
           if (p === 'id' || p === 'en') root.lang = p;
+
+          var max = Math.max(240, Math.min(460, Math.floor(innerWidth * 0.42)));
+          var saved = Number(localStorage.getItem('belajar-rust:rail-width'));
+          var w = saved ? Math.round(Math.min(max, Math.max(240, saved))) : 300;
+          var open = localStorage.getItem('belajar-rust:rail-open') !== '0';
+          root.style.setProperty('--rail-w0', w + 'px');
+          root.style.setProperty('--rail-col0', (open ? w : 0) + 'px');
+
+          if (!p) {
+            var lang = localStorage.getItem('belajar-rust:lang');
+            if (lang !== 'id' && lang !== 'en') lang = (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+            if (lang !== 'id') {
+              root.classList.add('swap');
+              setTimeout(function () { root.classList.remove('swap'); }, 4000);
+            }
+          }
         } catch (e) {}
       })();
     </script>

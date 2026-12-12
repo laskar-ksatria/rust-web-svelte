@@ -57,12 +57,12 @@
 		'lg:grid lg:grid-cols-[var(--rail-col)_minmax(0,1fr)]',
 		!rail.dragging && 'lg:transition-[grid-template-columns] lg:duration-300 lg:ease-[cubic-bezier(0.16,1,0.3,1)]',
 	)}
-	style="--rail-col: {rail.open ? rail.width : 0}px"
+	style="--rail-col: {rail.loaded ? `${rail.open ? rail.width : 0}px` : `var(--rail-col0, ${RAIL_DEFAULT}px)`}"
 >
 	<aside class="sticky top-0 hidden h-dvh lg:block" inert={!rail.open} aria-hidden={!rail.open}>
 		<!-- Fixed inner width: the panel slides out instead of squeezing its text while closing. -->
 		<div class="h-full overflow-hidden">
-			<div class="bg-card h-full border-r" style="width: {rail.width}px">
+			<div class="bg-card h-full border-r" style="width: {rail.loaded ? `${rail.width}px` : `var(--rail-w0, ${RAIL_DEFAULT}px)`}">
 				<ScrollArea class="h-full">
 					{@render panel()}
 				</ScrollArea>

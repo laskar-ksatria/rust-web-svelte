@@ -37,14 +37,35 @@ const { renderRoute, routes, seoText } = await import(pathToFileURL(path.join(SS
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(DIST, '.vite', 'manifest.json'), 'utf8'));
 
+// Lesson and question-bank pages are lazy chunks (see src/lib/views.ts). Their JS is preloaded
+// and their CSS inlined up front, so hydration does not wait on a second round of requests.
+const VIEW = { exercises: 'src/routes/Exercises.svelte' };
+function viewAssets(key, seen = new Set()) {
+	const entry = manifest[key];
+	if (!entry || entry.isEntry || seen.has(key)) return { js: [], css: [] };
+	seen.add(key);
+	const out = { js: [entry.file], css: [...(entry.css ?? [])] };
+	for (const dep of entry.imports ?? []) {
+		const sub = viewAssets(dep, seen);
+		out.js.push(...sub.js);
+		out.css.push(...sub.css);
+	}
+	return out;
+}
+
 function page(lang, route, head, body) {
 	const chunk = manifest[`src/content/${lang}/${route}.json`]?.file;
-	const preload = chunk ? `<link rel="modulepreload" crossorigin href="/${chunk}">` : '';
+	const view = route === 'home' || route === 'notfound' ? { js: [], css: [] } : viewAssets(VIEW[route] ?? 'src/routes/Course.svelte');
+	const preload = [
+		// These view stylesheets are tiny (a few hundred bytes): inlined, they add no blocking request.
+		...view.css.map((f) => `<style>${fs.readFileSync(path.join(DIST, f), 'utf8')}</style>`),
+		...[...view.js, ...(chunk ? [chunk] : [])].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`),
+	].join('');
 	return template
 		.replace('<html lang="id">', `<html lang="${lang}">`)
 		.replace(/<title>[^<]*<\/title>\s*/, '')
-		.replace('<!--app-head-->', `<!--ssr-head:start-->${head}${preload}<!--ssr-head:end-->`)
-		.replace('<!--app-html-->', `<div data-prerendered>${body}</div>`);
+		.replace('<!--app-head-->', () => `<!--ssr-head:start-->${head}${preload}<!--ssr-head:end-->`)
+		.replace('<div id="app"><!--app-html--></div>', () => `<div id="app" data-route="${lang}/${route}">${body}</div>`);
 }
 
 let count = 0;

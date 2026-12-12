@@ -3,6 +3,7 @@ import { trackPageView } from './analytics';
 import { loadPage } from './content';
 import { isLang, type Lang, type PageSlug } from './i18n';
 import { scrollToElement } from './scroll';
+import { loadView } from './views';
 
 // Small History-API router: /{lang}, /{lang}/{page}. In-page #anchors point at chapters.
 export type RoutePage = 'home' | PageSlug | 'notfound';
@@ -54,8 +55,8 @@ function scrollToHash(hash: string, smooth = false) {
 	return true;
 }
 
-async function prepare(route: Route) {
-	if (route.page !== 'home' && route.page !== 'notfound') await loadPage(route.lang, route.page);
+export async function prepare(route: Route) {
+	if (route.page !== 'home' && route.page !== 'notfound') await Promise.all([loadPage(route.lang, route.page), loadView(route.page)]);
 }
 
 function commit(route: Route, hash: string, y: number | null) {
@@ -122,16 +123,20 @@ function onClick(e: MouseEvent) {
 	navigate(url.href);
 }
 
-export async function startRouter() {
-	history.scrollRestoration = 'manual';
+/** The route for the current URL; "/" is redirected to the preferred language. */
+export function initialRoute(): Route {
 	const url = new URL(location.href);
-	let route = parse(url.pathname);
-	if (!route) {
-		route = { lang: preferredLang(), page: 'home' };
-		history.replaceState({ y: 0 }, '', pathFor(route.lang, 'home') + url.hash);
-	}
-	await prepare(route);
-	commit(route, url.hash, (history.state?.y as number | undefined) ?? 0);
+	const route = parse(url.pathname);
+	if (route) return route;
+	const home: Route = { lang: preferredLang(), page: 'home' };
+	history.replaceState({ y: 0 }, '', pathFor(home.lang, 'home') + url.hash);
+	return home;
+}
+
+/** Wire up navigation. The first route is already prepared and rendered by main.ts. */
+export function startRouter(route: Route) {
+	history.scrollRestoration = 'manual';
+	commit(route, location.hash, (history.state?.y as number | undefined) ?? 0);
 	window.addEventListener('popstate', () => {
 		const next = parse(location.pathname);
 		const cur = router.route;

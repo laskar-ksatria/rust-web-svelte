@@ -30,9 +30,18 @@ function readOpen() {
 }
 
 class Rail {
-	width = $state(readWidth());
-	open = $state(readOpen());
+	// Defaults first, like the prerendered HTML; load() then applies the saved values. Until then
+	// the layout uses --rail-col0 / --rail-w0, set from storage by the script in index.html.
+	width = $state(RAIL_DEFAULT);
+	open = $state(true);
+	loaded = $state(false);
 	dragging = $state(false);
+
+	load() {
+		this.width = readWidth();
+		this.open = readOpen();
+		this.loaded = true;
+	}
 
 	get max() {
 		return maxFor();

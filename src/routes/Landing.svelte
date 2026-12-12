@@ -47,7 +47,7 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 	// Faint Rust snippets drifting in the background (wide screens only).
 	const TOKENS = [
 		{ text: 'fn main() {', x: '5%', y: '15%', d: 0, cls: '' },
-		{ text: 'let mut saldo = 100;', x: '33%', y: '10%', d: -3, cls: 'max-lg:hidden' },
+		{ text: 'let mut balance = 100;', x: '33%', y: '10%', d: -3, cls: 'max-lg:hidden' },
 		{ text: 'Option<T>', x: '86%', y: '15%', d: -5, cls: '' },
 		{ text: 'impl Display for Rupiah', x: '4%', y: '86%', d: -2, cls: '' },
 		{ text: "&'a str", x: '42%', y: '91%', d: -6, cls: '' },
@@ -66,16 +66,16 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 		<div
 			class="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,black,transparent)] bg-[size:24px_24px] opacity-80"
 		></div>
-		<!-- soft glows: oxide behind the headline, teal behind the levels -->
-		<div class="animate-breathe bg-oxide/20 absolute -top-56 -left-48 size-[40rem] rounded-full blur-[130px]"></div>
+		<!-- soft glows: oxide behind the headline, teal behind the levels (large screens only: big blurs are costly on phones) -->
+		<div class="animate-breathe bg-oxide/20 absolute -top-56 -left-48 size-[40rem] rounded-full blur-[130px] max-lg:hidden"></div>
 		<div
-			class="animate-breathe bg-primary/15 absolute -right-48 -bottom-64 size-[42rem] rounded-full blur-[140px] [animation-delay:-6s]"
+			class="animate-breathe bg-primary/15 absolute -right-48 -bottom-64 size-[42rem] rounded-full blur-[140px] [animation-delay:-6s] max-lg:hidden"
 		></div>
-		<!-- slowly turning gears -->
+		<!-- slowly turning gears (static on phones and tablets) -->
 		<div
 			class="text-oxide/15 absolute top-1/2 right-[-15rem] size-[46rem] -translate-y-1/2 max-lg:top-auto max-lg:right-[-13rem] max-lg:bottom-[-17rem] max-lg:size-[30rem] max-lg:translate-y-0"
 		>
-			<Gear class="animate-spin-slow size-full" />
+			<Gear class="animate-spin-slow size-full max-lg:animate-none" />
 		</div>
 		<div class="text-primary/15 absolute top-[7%] right-[24rem] size-[13rem] max-lg:hidden">
 			<Gear teeth={12} class="animate-spin-slow-reverse size-full" />
@@ -104,34 +104,34 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 		class="mx-auto grid min-h-0 w-full max-w-6xl flex-1 content-center gap-7 px-5 tiny:gap-3 sm:px-8 sm:landscape:max-lg:grid-cols-2 sm:landscape:max-lg:items-center lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16"
 	>		<section class="min-w-0">
 			<span
-				class="animate-in fade-in-0 slide-in-from-bottom-2 bg-card/60 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs backdrop-blur duration-700 motion-reduce:animate-none max-sm:short:hidden tiny:hidden"
+				class="animate-in fade-in-0 slide-in-from-bottom-2 bg-card/60 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs duration-700 lg:backdrop-blur motion-reduce:animate-none max-lg:animate-none max-sm:short:hidden tiny:hidden"
 			>
 				<span aria-hidden="true">🦀</span>
 				{t.badge}
 			</span>
 			<h1
-				class="from-foreground via-foreground to-muted-foreground bg-linear-to-b bg-clip-text text-transparent font-display animate-in fade-in-0 slide-in-from-bottom-3 max-w-[13ch] text-[clamp(2rem,6.2vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-0.025em] duration-700 motion-reduce:animate-none short:text-[clamp(1.85rem,5vw,3.6rem)] tiny:text-[clamp(1.5rem,4.4vw,2.6rem)]"
+				class="from-foreground via-foreground to-muted-foreground bg-linear-to-b bg-clip-text text-transparent font-display animate-in fade-in-0 slide-in-from-bottom-3 max-w-[13ch] text-[clamp(2rem,6.2vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-0.025em] duration-700 motion-reduce:animate-none max-lg:animate-none short:text-[clamp(1.85rem,5vw,3.6rem)] tiny:text-[clamp(1.5rem,4.4vw,2.6rem)]"
 			>
 				{t.landing.title}
 			</h1>
 			<p
-				class="text-muted-foreground animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both mt-4 max-w-[44ch] text-base delay-150 duration-700 motion-reduce:animate-none tiny:hidden sm:text-lg"
+				class="text-muted-foreground animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both mt-4 max-w-[44ch] text-base delay-150 duration-700 motion-reduce:animate-none max-lg:animate-none tiny:hidden sm:text-lg"
 			>
 				{t.landing.lead}
 			</p>
 			<p
-				class="text-muted-foreground animate-in fade-in-0 fill-mode-both mt-5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8rem] tabular-nums delay-300 duration-700 motion-reduce:animate-none short:max-sm:hidden tiny:hidden"
+				class="text-muted-foreground animate-in fade-in-0 fill-mode-both mt-5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8rem] tabular-nums delay-300 duration-700 motion-reduce:animate-none max-lg:animate-none short:max-sm:hidden tiny:hidden"
 			>
 				<span>{t.landing.chaptersDone(chapters.done, chapters.total)}</span>				<span>{t.landing.questionsRight(questions.done, questions.total)}</span>
 			</p>
 			<div
-				class="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both mt-8 delay-500 duration-700 motion-reduce:animate-none max-lg:hidden short:hidden"
+				class="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both mt-8 delay-500 duration-700 motion-reduce:animate-none max-lg:animate-none max-lg:hidden short:hidden"
 			>
 				<HeroTerminal output={t.terminal.output} label={t.terminal.label} />
 			</div>
 		</section>		<nav
 			aria-label={t.landing.path}
-			class="lg:bg-card/45 animate-in fade-in-0 fill-mode-both min-w-0 delay-200 duration-700 motion-reduce:animate-none lg:rounded-2xl lg:border lg:p-3 lg:shadow-2xl lg:shadow-black/25 lg:backdrop-blur-md"
+			class="lg:bg-card/45 animate-in fade-in-0 fill-mode-both min-w-0 delay-200 duration-700 motion-reduce:animate-none max-lg:animate-none lg:rounded-2xl lg:border lg:p-3 lg:shadow-2xl lg:shadow-black/25 lg:backdrop-blur-md"
 		>
 			<ol class="relative">
 				{#each items as item, i (item.slug)}
@@ -140,11 +140,11 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 					<li
 						class={cn(
 							// Track segment: runs through every row, from the first node to the last one.
-							'relative before:absolute before:top-0 before:bottom-0 before:left-[19px] before:w-0.5 before:origin-top before:animate-track motion-reduce:before:animate-none',
+							'relative before:absolute before:top-0 before:bottom-0 before:left-[19px] before:w-0.5 before:origin-top before:animate-track motion-reduce:before:animate-none max-lg:before:animate-none',
 							'first:before:top-8 last:before:bottom-auto last:before:h-8',
 							st === 'complete' && !branch ? 'before:bg-oxide' : 'before:bg-border',
 							branch &&
-								"after:absolute after:top-[31px] after:left-[20px] after:h-0.5 after:w-[27px] after:origin-left after:animate-track-x motion-reduce:after:animate-none",
+								"after:absolute after:top-[31px] after:left-[20px] after:h-0.5 after:w-[27px] after:origin-left after:animate-track-x motion-reduce:after:animate-none max-lg:after:animate-none",
 							branch && (st === 'complete' ? 'after:bg-oxide' : 'after:bg-border'),
 						)}
 						style="--track-delay:{150 + i * 140}ms; --branch-delay:{350 + i * 140}ms"
@@ -152,7 +152,7 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 						<a
 							href={pathFor(lang, item.slug)}
 							class={cn(
-								'group animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both relative flex items-start gap-3 rounded-xl border border-transparent py-3 pr-3 duration-500 motion-reduce:animate-none tiny:py-2',
+								'group animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both relative flex items-start gap-3 rounded-xl border border-transparent py-3 pr-3 duration-500 motion-reduce:animate-none max-lg:animate-none tiny:py-2',
 								'hover:bg-card/80 hover:border-border focus-visible:bg-card transition-colors duration-200',
 								branch ? 'pl-[78px]' : 'pl-[54px]',
 							)}
@@ -161,7 +161,7 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 							<span
 								aria-hidden="true"
 								class={cn(
-									'animate-node motion-reduce:animate-none absolute grid place-items-center rounded-full border-2 font-mono font-semibold transition-colors',
+									'animate-node motion-reduce:animate-none max-lg:animate-none absolute grid place-items-center rounded-full border-2 font-mono font-semibold transition-colors',
 									branch ? 'top-[22px] left-[47px] size-5 text-[0px]' : 'top-4 left-1 size-8 text-[0.8rem]',
 									st === 'new' && 'bg-background border-border text-muted-foreground',
 									st === 'started' &&

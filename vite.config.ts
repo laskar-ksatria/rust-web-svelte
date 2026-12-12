@@ -7,6 +7,10 @@ import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite
  * Google tag from GTM_ID in .env, added to production builds only (so local development
  * does not send traffic). GTM-XXXX installs a Tag Manager container; G-XXXX (a GA4
  * measurement ID) installs the Google tag (gtag.js) directly.
+ *
+ * The data layer is set up right away, so the page view is queued from the start, but the
+ * script itself (about 180 KB) loads on the first interaction or a few seconds after the page
+ * has loaded. That keeps it off the critical path on phones.
  */
 function googleTag(id: string | undefined): Plugin {
   return {
@@ -18,31 +22,26 @@ function googleTag(id: string | undefined): Plugin {
         this.warn(`GTM_ID "${id}" is not a GTM-… or G-… ID; no Google tag added.`)
         return []
       }
-      const tags: HtmlTagDescriptor[] = id.startsWith('GTM-')
-        ? [
-            {
-              tag: 'script',
-              injectTo: 'head-prepend',
-              children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`,
-            },
-            {
-              tag: 'noscript',
-              injectTo: 'body-prepend',
-              children: `<iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
-            },
-          ]
-        : [
-            {
-              tag: 'script',
-              injectTo: 'head-prepend',
-              attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${id}` },
-            },
-            {
-              tag: 'script',
-              injectTo: 'head-prepend',
-              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`,
-            },
-          ]
+      const gtm = id.startsWith('GTM-')
+      const setup = gtm
+        ? `window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`
+        : `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`
+      const src = gtm ? `https://www.googletagmanager.com/gtm.js?id=${id}` : `https://www.googletagmanager.com/gtag/js?id=${id}`
+      const lazyLoad =
+        `(function(){var done=false,ev=['pointerdown','keydown','touchstart','scroll'];` +
+        `function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,true)});` +
+        `var s=document.createElement('script');s.async=true;s.src='${src}';document.head.appendChild(s);}` +
+        `ev.forEach(function(e){addEventListener(e,load,{capture:true,passive:true})});` +
+        `function later(){setTimeout(load,4000);}` +
+        `if(document.readyState==='complete')later();else addEventListener('load',later);})();`
+      const tags: HtmlTagDescriptor[] = [{ tag: 'script', injectTo: 'head-prepend', children: setup + lazyLoad }]
+      if (gtm) {
+        tags.push({
+          tag: 'noscript',
+          injectTo: 'body-prepend',
+          children: `<iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
+        })
+      }
       return tags
     },
   }

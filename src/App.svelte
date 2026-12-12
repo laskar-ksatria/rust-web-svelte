@@ -2,8 +2,7 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { getPage, type BankData, type CourseData } from '$lib/content';
 	import { router } from '$lib/router.svelte';
-	import Course from './routes/Course.svelte';
-	import Exercises from './routes/Exercises.svelte';
+	import { views } from '$lib/views';
 	import Landing from './routes/Landing.svelte';
 	import NotFound from './routes/NotFound.svelte';
 </script>
@@ -18,9 +17,10 @@
 		{:else if page === 'notfound'}
 			<NotFound />
 		{:else if page === 'exercises'}
-			<Exercises data={getPage(lang, page) as BankData} />
+			<!-- The router loads these views before switching to the route. -->
+			<views.exercises data={getPage(lang, page) as BankData} />
 		{:else}
-			<Course data={getPage(lang, page) as CourseData} />
+			<views.course data={getPage(lang, page) as CourseData} />
 		{/if}
 	{/key}
 {/if}
