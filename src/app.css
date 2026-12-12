@@ -266,10 +266,6 @@
 }
 
 /* ---------- Lesson content (HTML from the course files) ---------- */
-.lesson > p,
-.lesson li {
-	max-width: 68ch;
-}
 .lesson p { margin: 0 0 1rem; }
 .lesson h3 { font-size: 1.3rem; font-weight: 700; margin: 2.2rem 0 0.6rem; }
 .lesson h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.4rem; }
@@ -535,7 +531,6 @@
 	border: 1px solid var(--border);
 	border-radius: 8px;
 	margin: 0;
-	max-width: none;
 }
 .lesson .opts .L { font: 600 0.8rem var(--font-mono); color: var(--muted-foreground); transition: color 150ms; }
 /* Options are clickable (radio group set up in lesson.ts); the chosen one gets the active border. */
