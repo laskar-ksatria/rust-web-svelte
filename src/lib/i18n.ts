@@ -4,6 +4,7 @@ export type Lang = (typeof LANGS)[number];
 export type QType = 'pg' | 'out' | 'dbg' | 'kode';
 export type CourseSlug = 'beginner' | 'advanced' | 'ai-agent';
 export type PageSlug = CourseSlug | 'exercises';
+export const PAGE_SLUGS = ['beginner', 'exercises', 'advanced', 'ai-agent'] as const satisfies readonly PageSlug[];
 
 const id = {
 	site: 'Belajar Rust',
@@ -63,6 +64,18 @@ const id = {
 		backToLessons: 'Kembali ke materi pemula',
 		empty: 'Tidak ada soal untuk filter ini.',
 		footer: 'Centang "Saya benar" pada soal yang berhasil kamu jawab; skornya disimpan di browser ini.',
+	},
+	install: {
+		button: 'Pasang',
+		app: 'aplikasi',
+		text: 'Materi bisa dibaca tanpa internet',
+		ios: 'Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.',
+	},
+	offline: {
+		title: 'Kamu sedang offline',
+		text: 'Halaman ini belum tersimpan di perangkatmu. Sambungkan internet, lalu coba lagi.',
+		retry: 'Coba lagi',
+		saved: 'Bisa dibaca sekarang',
 	},
 	notFound: {
 		title: 'Halaman tidak ditemukan',
@@ -173,6 +186,18 @@ const en: Dict = {
 		backToLessons: 'Back to the beginner lessons',
 		empty: 'No questions match this filter.',
 		footer: 'Tick "I got it right" on the questions you answered correctly; your score is saved in this browser.',
+	},
+	install: {
+		button: 'Install',
+		app: 'app',
+		text: 'Read the lessons without internet',
+		ios: 'In Safari, tap Share, then Add to Home Screen.',
+	},
+	offline: {
+		title: "You're offline",
+		text: 'This page is not saved on your device yet. Connect to the internet, then try again.',
+		retry: 'Try again',
+		saved: 'Ready to read now',
 	},
 	notFound: {
 		title: 'Page not found',

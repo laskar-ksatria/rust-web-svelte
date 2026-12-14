@@ -166,6 +166,9 @@
 	--animate-caret: caret 1.05s steps(1) infinite;
 	--animate-float: float 9s ease-in-out infinite;
 	--animate-breathe: breathe 12s ease-in-out infinite alternate;
+	/* Loading screen (index.html): 16 teeth drive 8, so the small gear turns twice as fast. */
+	--animate-gear: spin 5s linear infinite;
+	--animate-gear-back: spin-reverse 2.5s linear infinite;
 	--animate-spin-slow: spin 120s linear infinite;
 	--animate-spin-slow-reverse: spin-reverse 80s linear infinite;
 	@keyframes caret {
@@ -245,6 +248,9 @@
 		animation: none !important;
 	}
 }
+
+/* The page behind the loading screen waits with its entrance until the screen is gone. */
+[data-loading="launch"] #app :is(*, *::before, *::after) { animation-play-state: paused !important; }
 
 /* ---------- Scroll reveal for chapters and topics ---------- */
 .reveal {

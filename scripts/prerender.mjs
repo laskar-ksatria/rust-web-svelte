@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 import { loadEnv } from 'vite';
+import { writeServiceWorker } from './pwa.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -62,7 +63,8 @@ function page(lang, route, head, body) {
 		...[...view.js, ...(chunk ? [chunk] : [])].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`),
 	].join('');
 	return template
-		.replace('<html lang="id">', `<html lang="${lang}">`)
+		// Without data-loading: the content is already there, so no loading screen.
+		.replace('<html lang="id" data-loading="start">', `<html lang="${lang}">`)
 		.replace(/<title>[^<]*<\/title>\s*/, '')
 		.replace('<!--app-head-->', () => `<!--ssr-head:start-->${head}${preload}<!--ssr-head:end-->`)
 		.replace('<div id="app"><!--app-html--></div>', () => `<div id="app" data-route="${lang}/${route}">${body}</div>`);
@@ -240,6 +242,9 @@ Sitemap: ${SITE}/sitemap.xml
 `,
 );
 console.log(`wrote sitemap.xml (${entries.length} URLs) and robots.txt for ${SITE}`);
+
+// ---------------------------------------------------------------- offline reading (PWA)
+writeServiceWorker({ dist: DIST, shell: template, manifest });
 
 // The build manifest and server bundle are only needed during this step.
 fs.rmSync(path.join(DIST, '.vite'), { recursive: true, force: true });

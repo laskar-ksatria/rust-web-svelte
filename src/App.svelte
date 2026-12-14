@@ -5,14 +5,18 @@
 	import { views } from '$lib/views';
 	import Landing from './routes/Landing.svelte';
 	import NotFound from './routes/NotFound.svelte';
+	import Offline from './routes/Offline.svelte';
 </script>
 
-<ModeWatcher defaultMode="dark" />
+<!-- themeColors: the status bar on phones and the title bar of the installed app -->
+<ModeWatcher defaultMode="dark" themeColors={{ dark: '#0e1115', light: '#f4f5f7' }} />
 
 {#if router.ready}
 	{@const { lang, page } = router.route}
-	{#key `${lang}/${page}`}
-		{#if page === 'home'}
+	{#key `${lang}/${page}/${router.offline}`}
+		{#if router.offline}
+			<Offline />
+		{:else if page === 'home'}
 			<Landing />
 		{:else if page === 'notfound'}
 			<NotFound />

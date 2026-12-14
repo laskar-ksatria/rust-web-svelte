@@ -5,7 +5,8 @@
 	import CheckIcon from '@lucide/svelte/icons/check';	import BrandMark from '$lib/components/app/BrandMark.svelte';
 	import Gear from '$lib/components/app/Gear.svelte';
 	import HeroTerminal from '$lib/components/app/HeroTerminal.svelte';
-import LangSwitch from '$lib/components/app/LangSwitch.svelte';
+	import InstallApp from '$lib/components/app/InstallApp.svelte';
+	import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 	import ThemeToggle from '$lib/components/app/ThemeToggle.svelte';
 	import { Progress } from '$lib/components/ui/progress/index.js';
 	import { dict, type PageSlug } from '$lib/i18n';
@@ -209,7 +210,8 @@ import LangSwitch from '$lib/components/app/LangSwitch.svelte';
 		</nav>
 	</main>
 
-	<footer class="text-muted-foreground shrink-0 px-5 py-4 text-xs tiny:py-2 sm:px-8">
+	<footer class="text-muted-foreground flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-xs tiny:py-2 sm:px-8">
 		{t.landing.saved}
+		<InstallApp />
 	</footer>
 </div>

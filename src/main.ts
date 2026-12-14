@@ -1,7 +1,9 @@
 import { hydrate, mount } from 'svelte'
 import './app.css'
 import App from './App.svelte'
+import { loadingDone, loadingSettled } from './lib/loading'
 import { progress } from './lib/progress.svelte'
+import { startPwa } from './lib/pwa.svelte'
 import { rail } from './lib/rail.svelte'
 import { initialRoute, prepare, router, startRouter } from './lib/router.svelte'
 
@@ -21,11 +23,18 @@ function dropPrerenderedHead() {
 async function start() {
   const target = document.getElementById('app')!
   const route = initialRoute()
-  await prepare(route)
+  const prerendered = target.dataset.route === `${route.lang}/${route.page}` && target.firstChild !== null
+  try {
+    await prepare(route)
+  } catch {
+    // The page's files could not be loaded. A prerendered page stays readable as it is, with plain links.
+    if (prerendered) return loadingDone()
+    router.offline = true
+  }
+  await loadingSettled()
   router.route = route
   router.ready = true
 
-  const prerendered = target.dataset.route === `${route.lang}/${route.page}` && target.firstChild !== null
   if (prerendered) {
     hydrate(App, { target })
   } else {
@@ -35,6 +44,7 @@ async function start() {
     mount(App, { target })
   }
   document.documentElement.classList.remove('swap')
+  loadingDone()
 
   // Saved progress and panel state are applied after hydration, so the first render matches the HTML.
   progress.load()
@@ -42,4 +52,5 @@ async function start() {
   startRouter(route)
 }
 
+startPwa()
 void start()
