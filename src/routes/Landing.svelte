@@ -13,6 +13,21 @@
 	import { progress } from '$lib/progress.svelte';
 	import { pathFor, router } from '$lib/router.svelte';
 	import { cn } from '$lib/utils.js';
+	import { onMount, type Component } from 'svelte';
+
+	// The credit popup waits until the entrance is over, and loads only here.
+	let Credit = $state.raw<Component>();
+	onMount(() => {
+		let gone = false;
+		const popup = setTimeout(async () => {
+			const m = await import('$lib/components/app/CreditDialog.svelte').catch(() => null); // offline and not saved yet
+			if (!gone && m?.creditWanted()) Credit = m.default;
+		}, 4000);
+		return () => {
+			gone = true;
+			clearTimeout(popup);
+		};
+	});
 
 	const lang = $derived(router.route.lang);
 	const t = $derived(dict[lang]);
@@ -43,7 +58,7 @@
 		const all = items.filter((i) => i.step);
 		return { done: all.reduce((s, i) => s + i.done, 0), total: all.reduce((s, i) => s + i.total, 0) };
 	});
-	const questions = $derived(items[1]);	const state = (i: Item) => (i.done === 0 ? 'new' : i.done >= i.total ? 'complete' : 'started');
+	const questions = $derived(items[1]);	const statusOf = (i: Item) => (i.done === 0 ? 'new' : i.done >= i.total ? 'complete' : 'started');
 
 	// Faint Rust snippets drifting in the background (wide screens only).
 	const TOKENS = [
@@ -136,7 +151,7 @@
 		>
 			<ol class="relative">
 				{#each items as item, i (item.slug)}
-					{@const st = state(item)}
+					{@const st = statusOf(item)}
 					{@const branch = !item.step}
 					<li
 						class={cn(
@@ -215,3 +230,5 @@
 		<InstallApp />
 	</footer>
 </div>
+
+{#if Credit}<Credit />{/if}

@@ -77,6 +77,13 @@ const id = {
 		retry: 'Coba lagi',
 		saved: 'Bisa dibaca sekarang',
 	},
+	credit: {
+		title: 'Web ini dibuat oleh',
+		text: 'Semua materinya gratis dan bisa dibaca tanpa akun. Punya pertanyaan atau masukan? Sapa saja lewat media sosial di bawah.',
+		follow: 'Media sosial',
+		never: 'Jangan tampilkan lagi',
+		close: 'Mengerti',
+	},
 	notFound: {
 		title: 'Halaman tidak ditemukan',
 		text: 'Alamat ini tidak ada. Pilih level dari beranda.',
@@ -198,6 +205,13 @@ const en: Dict = {
 		text: 'This page is not saved on your device yet. Connect to the internet, then try again.',
 		retry: 'Try again',
 		saved: 'Ready to read now',
+	},
+	credit: {
+		title: 'This site was made by',
+		text: 'Every course is free to read without an account. Questions or feedback? Say hello on social media below.',
+		follow: 'Social media',
+		never: "Don't show this again",
+		close: 'Got it',
 	},
 	notFound: {
 		title: 'Page not found',
