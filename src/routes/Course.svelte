@@ -7,6 +7,7 @@
 	import MobileBar from '$lib/components/app/MobileBar.svelte';
 	import NavSheet from '$lib/components/app/NavSheet.svelte';
 	import RailLayout from '$lib/components/app/RailLayout.svelte';
+	import SiteFooter from '$lib/components/app/SiteFooter.svelte';
 	import { Badge } from '$lib/components/ui/badge/index.js';
 	import type { Chapter, CourseData } from '$lib/content';
 	import { dict, type CourseSlug, type PageSlug } from '$lib/i18n';
@@ -145,7 +146,7 @@
 				</section>
 			{/each}
 
-			<p class="text-muted-foreground pt-10 text-center text-[0.82rem]">{t.course.footer}</p>
+			<SiteFooter note={t.course.footer} class="pt-8" />
 		</div>
 	</main>
 </RailLayout>

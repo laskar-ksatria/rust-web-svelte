@@ -6,6 +6,7 @@
 	import MobileBar from '$lib/components/app/MobileBar.svelte';
 	import NavSheet from '$lib/components/app/NavSheet.svelte';
 	import RailLayout from '$lib/components/app/RailLayout.svelte';
+	import SiteFooter from '$lib/components/app/SiteFooter.svelte';
 	import { Badge } from '$lib/components/ui/badge/index.js';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
@@ -185,7 +186,7 @@
 				{/if}
 			</div>
 
-			<p class="text-muted-foreground pt-10 text-center text-[0.82rem]">{t.bank.footer}</p>
+			<SiteFooter note={t.bank.footer} class="mt-12 border-t pt-8" />
 		</div>
 	</main>
 </RailLayout>

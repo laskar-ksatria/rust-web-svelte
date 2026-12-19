@@ -1,4 +1,4 @@
-/** Who makes this site; shown in the credit popup on the landing page. */
+/** Who makes this site; shown in the credit popup on the landing page and in the footer. */
 export const AUTHOR = {
 	name: 'Laskar KS',
 	socials: [

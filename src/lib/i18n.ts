@@ -79,6 +79,7 @@ const id = {
 	},
 	credit: {
 		title: 'Web ini dibuat oleh',
+		madeBy: 'Dibuat oleh',
 		text: 'Semua materinya gratis dan bisa dibaca tanpa akun. Punya pertanyaan atau masukan? Sapa saja lewat media sosial di bawah.',
 		follow: 'Media sosial',
 		never: 'Jangan tampilkan lagi',
@@ -208,6 +209,7 @@ const en: Dict = {
 	},
 	credit: {
 		title: 'This site was made by',
+		madeBy: 'Made by',
 		text: 'Every course is free to read without an account. Questions or feedback? Say hello on social media below.',
 		follow: 'Social media',
 		never: "Don't show this again",

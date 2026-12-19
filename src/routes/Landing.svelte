@@ -7,6 +7,7 @@
 	import HeroTerminal from '$lib/components/app/HeroTerminal.svelte';
 	import InstallApp from '$lib/components/app/InstallApp.svelte';
 	import LangSwitch from '$lib/components/app/LangSwitch.svelte';
+	import SiteFooter from '$lib/components/app/SiteFooter.svelte';
 	import ThemeToggle from '$lib/components/app/ThemeToggle.svelte';
 	import { Progress } from '$lib/components/ui/progress/index.js';
 	import { dict, type PageSlug } from '$lib/i18n';
@@ -120,7 +121,7 @@
 		class="mx-auto grid min-h-0 w-full max-w-6xl flex-1 content-center gap-7 px-5 tiny:gap-3 sm:px-8 sm:landscape:max-lg:grid-cols-2 sm:landscape:max-lg:items-center lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16"
 	>		<section class="min-w-0">
 			<span
-				class="animate-in fade-in-0 slide-in-from-bottom-2 bg-card/60 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs duration-700 lg:backdrop-blur motion-reduce:animate-none max-lg:animate-none max-sm:short:hidden tiny:hidden"
+				class="animate-in fade-in-0 slide-in-from-bottom-2 bg-card/60 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs duration-700 lg:backdrop-blur motion-reduce:animate-none max-lg:animate-none max-sm:[@media(max-height:820px)]:hidden tiny:hidden"
 			>
 				<span aria-hidden="true">🦀</span>
 				{t.badge}
@@ -225,10 +226,9 @@
 		</nav>
 	</main>
 
-	<footer class="text-muted-foreground flex shrink-0 items-center justify-between gap-4 px-5 py-4 text-xs tiny:py-2 sm:px-8">
-		{t.landing.saved}
+	<SiteFooter note={t.landing.saved} compact class="shrink-0 px-5 py-4 max-sm:gap-x-3 max-sm:py-2.5 tiny:py-2 sm:px-8">
 		<InstallApp />
-	</footer>
+	</SiteFooter>
 </div>
 
 {#if Credit}<Credit />{/if}

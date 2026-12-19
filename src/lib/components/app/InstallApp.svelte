@@ -22,8 +22,8 @@
 			onclick={() => (install.prompt ? install.ask() : (steps = true))}
 		>
 			<DownloadIcon class="text-oxide" />
-			<!-- the second word gives way on very narrow phones -->
-			<span>{t.button} <span class="max-[385px]:sr-only">{t.app}</span></span>
+			<!-- the second word gives way on phones, next to the social links -->
+			<span>{t.button} <span class="max-sm:sr-only">{t.app}</span></span>
 		</Button>
 	{/if}
 {/if}
